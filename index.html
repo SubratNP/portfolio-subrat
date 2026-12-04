@@ -414,13 +414,26 @@
           <p>Open to research collaborations, internships and cloud security roles. The fastest way to reach me is email, or <button class="link-btn" type="button" data-open-terminal>open the terminal</button> and type <code>help</code>.</p>
           <div class="term mono" aria-label="Contact details">
             <p><span class="pr">$</span> ssh hello@subrat</p>
-            <p class="out">email&nbsp;&nbsp;&nbsp;&nbsp;→ <a href="mailto:subratregmi@proton.me">subratregmi@proton.me</a></p>
+            <p class="out">email&nbsp;&nbsp;&nbsp;&nbsp;→ <a href="mailto:subratregmi@proton.me">subratregmi@proton.me</a> <button class="link-btn" type="button" data-copy-email>copy</button></p>
             <p class="out">linkedin&nbsp;→ <a href="https://www.linkedin.com/in/subrat-regmi/" target="_blank" rel="noopener noreferrer">in/subrat-regmi</a></p>
             <p class="out">github&nbsp;&nbsp;&nbsp;→ <a href="https://github.com/SubratNP" target="_blank" rel="noopener noreferrer">SubratNP</a></p>
             <p class="out">location → Kathmandu Valley, Nepal</p>
             <p><span class="pr">$</span> <span class="cursor" aria-hidden="true"></span></p>
           </div>
-          <a class="btn btn-primary" href="mailto:subratregmi@proton.me">Email me <span aria-hidden="true">→</span></a>
+          <form class="mailer" id="mailer" novalidate>
+            <div class="mailer-row">
+              <label><span class="mono">name</span><input id="mName" type="text" autocomplete="name" placeholder="Your name"></label>
+              <label><span class="mono">subject</span><input id="mSubject" type="text" placeholder="Collaboration / role / question"></label>
+            </div>
+            <label><span class="mono">message</span><textarea id="mBody" rows="4" placeholder="What would you like to talk about?"></textarea></label>
+            <div class="mailer-actions">
+              <a class="btn btn-primary" id="sendGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=subratregmi@proton.me" target="_blank" rel="noopener noreferrer">Send via Gmail <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-ghost" id="sendOutlook" href="https://outlook.live.com/mail/0/deeplink/compose?to=subratregmi@proton.me" target="_blank" rel="noopener noreferrer">Outlook</a>
+              <a class="btn btn-ghost" id="sendMailto" href="mailto:subratregmi@proton.me">Mail app</a>
+              <button class="btn btn-ghost" id="copyEmail" type="button">Copy address</button>
+            </div>
+            <p class="mailer-status mono" id="mailerStatus" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>

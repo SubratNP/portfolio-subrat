@@ -12,6 +12,23 @@
   const LINKEDIN = 'https://www.linkedin.com/in/subrat-regmi/';
   const GITHUB = 'https://github.com/SubratNP';
 
+  // ---------- Email helpers: work with or without a desktop mail app ----------
+  const enc = encodeURIComponent;
+  const gmailUrl = (s = "", b = "") => `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(EMAIL)}&su=${enc(s)}&body=${enc(b)}`;
+  const outlookUrl = (s = "", b = "") => `https://outlook.live.com/mail/0/deeplink/compose?to=${enc(EMAIL)}&subject=${enc(s)}&body=${enc(b)}`;
+  const mailtoUrl = (s = "", b = "") => `mailto:${EMAIL}?subject=${enc(s)}&body=${enc(b)}`;
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(() => true, () => fallbackCopy(text));
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.className = "sr-copy";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+    ta.remove(); return ok;
+  }
+
   // =========================================================
   // Boot sequence (once per tab session, skippable)
   // =========================================================
@@ -273,7 +290,10 @@
     ].join('\n'),
     education: () => 'BSc (Hons) Cyber Security\nHerald College Kathmandu · University of Wolverhampton · 2024 – 2027 (expected)',
     contact: () => `email     ${link('mailto:' + EMAIL, EMAIL)}\nlinkedin  ${link(LINKEDIN, 'in/subrat-regmi')}\ngithub    ${link(GITHUB, 'SubratNP')}`,
-    email: () => { location.href = 'mailto:' + EMAIL; return 'opening mail client...'; },
+    email: () => {
+      copyText(EMAIL);
+      return `copied <span class="g">${EMAIL}</span> to your clipboard.\nopen it in: ${link(gmailUrl(), "gmail")} · ${link(outlookUrl(), "outlook")} · <a href="${mailtoUrl()}">mail app</a>`;
+    },
     linkedin: () => { window.open(LINKEDIN, '_blank', 'noopener'); return 'opening linkedin...'; },
     github: () => { window.open(GITHUB, '_blank', 'noopener'); return 'opening github...'; },
     ls: (a) => a.includes('-a') || a.includes('-la')
@@ -303,8 +323,10 @@
     },
     sudo: (a) => {
       if (a.join(' ').toLowerCase().startsWith('hire subrat')) {
-        setTimeout(() => { location.href = 'mailto:' + EMAIL + '?subject=Let%27s%20work%20together'; }, 900);
-        return '<span class="g">[sudo] privilege granted. excellent decision.</span>\nopening mail client...';
+        const subj = "Let's work together";
+        window.open(gmailUrl(subj), "_blank", "noopener");
+        copyText(EMAIL);
+        return `<span class="g">[sudo] privilege granted. excellent decision.</span>\nopening gmail compose... (address also copied: ${EMAIL})\nno gmail? ${link(outlookUrl(subj), "outlook")} · <a href="${mailtoUrl(subj)}">mail app</a>`;
       }
       return '<span class="r">guest is not in the sudoers file. This incident will be reported.</span>\n<span class="m">(hint: try "sudo hire subrat")</span>';
     },
@@ -377,6 +399,40 @@
       e.preventDefault(); shell.hidden ? openShell() : closeShell();
     }
   });
+
+  // =========================================================
+  // Contact composer: keeps Gmail / Outlook / mail-app links in sync with the form
+  // =========================================================
+  const mailer = $('#mailer');
+  if (mailer) {
+    const status = $('#mailerStatus');
+    const say = (msg) => { status.textContent = msg; };
+    const compose = () => {
+      const name = $('#mName').value.trim();
+      const subject = $('#mSubject').value.trim() || (name ? `Hello from ${name}` : 'Hello from your portfolio');
+      const msg = $('#mBody').value.trim();
+      const body = msg ? `${msg}\n\n— ${name || 'sent from subrat.cloud'}` : '';
+      $('#sendGmail').href = gmailUrl(subject, body);
+      $('#sendOutlook').href = outlookUrl(subject, body);
+      $('#sendMailto').href = mailtoUrl(subject, body);
+    };
+    mailer.addEventListener('input', compose);
+    mailer.addEventListener('submit', (e) => { e.preventDefault(); compose(); window.open($('#sendGmail').href, '_blank', 'noopener'); });
+    compose();
+    $('#sendMailto').addEventListener('click', () => {
+      say('Opening your mail app… nothing happened? Use Gmail, Outlook or copy the address.');
+    });
+    $('#sendGmail').addEventListener('click', () => say('Gmail compose opened in a new tab.'));
+    $('#sendOutlook').addEventListener('click', () => say('Outlook compose opened in a new tab.'));
+  }
+  $$('#copyEmail, [data-copy-email]').forEach((b) => b.addEventListener('click', async () => {
+    const ok = await copyText(EMAIL);
+    const status = $('#mailerStatus');
+    const msg = ok ? `✓ Copied ${EMAIL}` : `Copy blocked by your browser. The address is ${EMAIL}`;
+    if (status) status.textContent = msg;
+    const prev = b.textContent; b.textContent = ok ? 'copied ✓' : prev;
+    setTimeout(() => { b.textContent = prev; }, 1600);
+  }));
 
   // =========================================================
   // Live security header check (works once served by Cloudflare)

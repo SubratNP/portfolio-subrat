@@ -411,3 +411,19 @@ code { font-family: var(--f-mono); font-size: .9em; color: var(--green); backgro
   .term-open { margin: 8px 0 0; }
   .tf-body { font-size: .7rem; }
 }
+
+/* ---------------- Contact composer ---------------- */
+.mailer { width: 100%; display: grid; gap: 12px; text-align: left; margin-top: 6px; }
+.mailer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mailer label { display: grid; gap: 6px; }
+.mailer label > span { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+.mailer input, .mailer textarea {
+  width: 100%; font: inherit; font-size: .95rem; color: var(--text); background: rgba(4,8,15,.85);
+  border: 1px solid var(--line-strong); border-radius: 10px; padding: 12px 14px; resize: vertical; transition: border-color .2s, box-shadow .2s;
+}
+.mailer input:focus, .mailer textarea:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(62,230,255,.15); }
+.mailer-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 4px; }
+.mailer-actions button.btn { cursor: pointer; font: inherit; font-weight: 600; font-size: .95rem; }
+.mailer-status { min-height: 1.4em; text-align: center; font-size: .8rem; color: var(--green); }
+.sr-copy { position: fixed; top: -1000px; opacity: 0; }
+@media (max-width: 720px) { .mailer-row { grid-template-columns: 1fr; } }
