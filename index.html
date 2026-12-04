@@ -1,137 +1,455 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Subrat | Portfolio</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subrat Regmi · Cloud Security & Cybersecurity Research</title>
+  <meta name="description" content="Subrat Regmi: cloud security enthusiast and cybersecurity researcher at SecureIQLab. AWS, Terraform, security validation and offensive testing.">
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:title" content="Subrat Regmi · Cloud Security & Cybersecurity Research">
+  <meta property="og:description" content="Cloud security enthusiast and cybersecurity researcher at SecureIQLab.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-    <div id="scroll-progress"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="mesh" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
-      <button class="menu-toggle" aria-label="Toggle Menu">
-    &#9776; <!-- Hamburger icon -->
-</button>
+  <!-- ============ NAV ============ -->
+  <nav class="nav" id="nav" aria-label="Main">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" aria-label="Subrat Regmi, home">
+        <span class="brand-mark" aria-hidden="true"></span>subrat<span class="dim">.cloud</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">whoami</a></li>
+        <li><a href="#architecture">architecture</a></li>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#stack">stack</a></li>
+        <li><a href="#certs">certs</a></li>
+        <li><a href="#contact">contact</a></li>
+        <li><button class="term-open mono" type="button" data-open-terminal aria-label="Open interactive terminal"><span aria-hidden="true">&gt;_</span> terminal <kbd>`</kbd></button></li>
+      </ul>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
 
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <header class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow mono">
+            <span class="pulse" aria-hidden="true"></span>
+            posture: <b class="ok">secure</b> &nbsp;·&nbsp; region: np-kathmandu-1
+          </p>
+          <h1 class="hero-name" aria-label="Subrat Regmi"><span data-scramble aria-hidden="true">Subrat</span><br><span class="outline" data-scramble aria-hidden="true">Regmi</span></h1>
+          <p class="hero-role mono"><span class="pr">~$</span> <span id="roleType">cybersecurity researcher @ SecureIQLab</span><span class="caret" aria-hidden="true"></span></p>
+          <p class="hero-lede">I test security products, harden cloud infrastructure with AWS and Terraform, and study how attackers think so defenses hold up when it counts.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/subrat-regmi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn-ghost" href="https://github.com/SubratNP" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
 
-    <!-- Hero Section with Video Background -->
-   <header class="hero">
-    <video class="hero-video" autoplay muted loop playsinline>
-        <source src="video.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-    </video>
+        <!-- IAM-policy styled identity card -->
+        <figure class="policy" aria-label="Profile summary written as a cloud access policy">
+          <div class="policy-bar mono">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>iam / policies / subrat-regmi.json</span>
+            <span class="badge-ok">valid</span>
+          </div>
+<pre class="policy-body mono" id="policyBody"><code>{
+  <span class="k">"Version"</span>: <span class="s">"2026-12"</span>,
+  <span class="k">"Principal"</span>: <span class="s">"subrat.regmi"</span>,
+  <span class="k">"Statement"</span>: [
+    {
+      <span class="k">"Sid"</span>: <span class="s">"CurrentRole"</span>,
+      <span class="k">"Effect"</span>: <span class="a">"Allow"</span>,
+      <span class="k">"Action"</span>: <span class="s">"research:SecurityValidation"</span>,
+      <span class="k">"Resource"</span>: <span class="s">"org:secureiqlab"</span>
+    },
+    {
+      <span class="k">"Sid"</span>: <span class="s">"Toolchain"</span>,
+      <span class="k">"Effect"</span>: <span class="a">"Allow"</span>,
+      <span class="k">"Action"</span>: [<span class="s">"aws:*"</span>, <span class="s">"terraform:apply"</span>,
+                 <span class="s">"burp:intercept"</span>, <span class="s">"wireshark:capture"</span>]
+    },
+    {
+      <span class="k">"Sid"</span>: <span class="s">"Baseline"</span>,
+      <span class="k">"Effect"</span>: <span class="d">"Deny"</span>,
+      <span class="k">"Action"</span>: <span class="s">"*:PublicS3Bucket"</span>
+    }
+  ]
+}</code></pre>
+        </figure>
+      </div>
 
-    <section class="hero-overlay">
-        <h1>Subrat Regmi</h1>
-        <nav>
-            <a href="#about">About</a>
-            <a href="#summary">Summary</a>
-            <a href="#skills">Skills</a>
-            <a href="#experience">Experience</a>
-            <a href="#education">Education</a>
-            <a href="#contact">Contact</a>
-        </nav>
+      <div class="wrap hero-stats mono" aria-label="Quick facts">
+        <div><span class="stat-k">role</span><span class="stat-v">Cybersecurity Researcher</span></div>
+        <div><span class="stat-k">at secureiqlab</span><span class="stat-v" id="tenure" data-start="2026-06-01">6 months</span></div>
+        <div><span class="stat-k">focus</span><span class="stat-v">Cloud · AWS · IaC</span></div>
+        <div><span class="stat-k">studying</span><span class="stat-v">BSc Cyber Security</span></div>
+      </div>
+    </header>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-id mono">01 / whoami</span>
+          <h2>Defense that's <em>tested</em>, not assumed.</h2>
+        </header>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>I'm a cybersecurity researcher at <strong>SecureIQLab</strong>, where I help validate how well security products actually perform: firewalls, web app and API protection, cloud and AI security tools. It's hands-on, adversarial work, and I love it.</p>
+            <p>Outside of that, my obsession is <strong>cloud security</strong>. I build and break environments on <strong>AWS</strong>, codify them with <strong>Terraform</strong>, and look for the misconfigurations, over-permissive IAM roles and exposed services that turn into real incidents.</p>
+            <p>I'm finishing a <strong>BSc (Hons) in Cyber Security</strong> at Herald College Kathmandu (University of Wolverhampton), and I give back through student security communities in Nepal.</p>
+          </div>
+          <ul class="focus reveal" aria-label="Focus areas">
+            <li>
+              <span class="focus-ico" aria-hidden="true">☁</span>
+              <div><h3>Cloud security</h3><p>AWS hardening, IAM least privilege, misconfiguration hunting.</p></div>
+            </li>
+            <li>
+              <span class="focus-ico" aria-hidden="true">⌘</span>
+              <div><h3>Infrastructure as code</h3><p>Terraform for repeatable, reviewable, secure-by-default infra.</p></div>
+            </li>
+            <li>
+              <span class="focus-ico" aria-hidden="true">◎</span>
+              <div><h3>Security validation</h3><p>Test plans and repeatable methods for judging security products.</p></div>
+            </li>
+            <li>
+              <span class="focus-ico" aria-hidden="true">⚑</span>
+              <div><h3>Offensive mindset</h3><p>Pentesting, CTFs and LLM security to understand the attacker side.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
-</header>
 
+    <!-- ============ ARCHITECTURE ============ -->
+    <section id="architecture" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-id mono">02 / threat model</span>
+          <h2>How I think about <em>a cloud workload</em>.</h2>
+          <p class="sec-sub">A reference AWS architecture, layer by layer. Click any component to see the control, what it stops, and the Terraform resource that enforces it. Red packets are attacks being dropped.</p>
+        </header>
 
+        <div class="arch reveal">
+          <div class="arch-canvas">
+            <svg viewBox="0 0 800 460" role="group" aria-label="Interactive AWS reference architecture">
+              <defs>
+                <linearGradient id="gEdge" x1="0" x2="1"><stop offset="0" stop-color="#3ee6ff"/><stop offset="1" stop-color="#9a8cff"/></linearGradient>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p><strong>Location:</strong> Lalitpur, Nepal<br>
-           <strong>Phone:</strong> 9828914850<br>
-           <strong>Name:</strong> Subrat Regmi</p>
+              <!-- zones -->
+              <rect class="zone vpc" x="340" y="30" width="300" height="400" rx="14"/>
+              <text class="zone-label" x="356" y="52">VPC · 10.0.0.0/16</text>
+              <rect class="zone sub pub" x="360" y="64" width="260" height="96" rx="10"/>
+              <text class="zone-label sm" x="372" y="80">public subnet</text>
+              <rect class="zone sub" x="360" y="178" width="260" height="96" rx="10"/>
+              <text class="zone-label sm" x="372" y="194">private subnet · app</text>
+              <rect class="zone sub data" x="360" y="292" width="260" height="120" rx="10"/>
+              <text class="zone-label sm" x="372" y="308">isolated subnet · data</text>
 
-        <p>Hi, I'm Subrat. I am a cybersecurity student focused on blue teaming and networking. I enjoy learning, exploring tools, and improving my skills every day.</p>
+              <!-- flows -->
+              <path id="f1" class="flow" d="M120 230 L170 230"/>
+              <path id="f2" class="flow" d="M300 230 L325 230 L325 118 L420 118"/>
+              <path id="f3" class="flow" d="M490 142 L490 210"/>
+              <path id="f4" class="flow" d="M490 258 L490 332"/>
+              <path class="flow side" d="M640 82 L668 82"/>
+              <path class="flow side" d="M640 172 L668 172"/>
+              <path class="flow side" d="M640 262 L668 262"/>
+              <path class="flow side" d="M640 352 L668 352"/>
+              <path id="fAll" class="flow ghost" d="M70 230 L170 230 L300 230 L325 230 L325 118 L490 118 L490 234 L490 356"/>
+              <path id="fBad" class="flow ghost" d="M70 230 L236 230"/>
+
+              <!-- packets (declarative SVG animation, no script needed) -->
+              <circle class="pkt ok" r="4" filter="url(#glow)"><animateMotion dur="4.2s" repeatCount="indefinite" path="M70 230 L170 230 L300 230 L325 230 L325 118 L490 118 L490 234 L490 356"></animateMotion></circle>
+              <circle class="pkt ok" r="4" filter="url(#glow)"><animateMotion dur="4.2s" begin="1.4s" repeatCount="indefinite" path="M70 230 L170 230 L300 230 L325 230 L325 118 L490 118 L490 234 L490 356"></animateMotion></circle>
+              <circle class="pkt ok" r="4" filter="url(#glow)"><animateMotion dur="4.2s" begin="2.8s" repeatCount="indefinite" path="M70 230 L170 230 L300 230 L325 230 L325 118 L490 118 L490 234 L490 356"></animateMotion></circle>
+              <circle class="pkt bad" r="4" filter="url(#glow)"><animateMotion dur="1.8s" begin=".7s" repeatCount="indefinite" path="M70 230 L236 230"></animateMotion><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="1.8s" begin=".7s" repeatCount="indefinite"/></circle>
+              <circle class="pkt bad" r="4" filter="url(#glow)"><animateMotion dur="1.8s" begin="2.5s" repeatCount="indefinite" path="M70 230 L236 230"></animateMotion><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="1.8s" begin="2.5s" repeatCount="indefinite"/></circle>
+
+              <!-- nodes -->
+              <g class="node" tabindex="0" role="button" data-node="internet" aria-label="Internet">
+                <rect x="20" y="204" width="100" height="52" rx="10"/>
+                <text x="70" y="235">Internet</text>
+              </g>
+              <g class="node edge" tabindex="0" role="button" data-node="edge" aria-label="Edge: CloudFront, WAF and Shield">
+                <rect x="170" y="190" width="130" height="80" rx="12"/>
+                <text x="235" y="224">CloudFront</text>
+                <text class="sub" x="235" y="244">WAF · Shield</text>
+              </g>
+              <g class="node" tabindex="0" role="button" data-node="alb" aria-label="Application Load Balancer">
+                <rect x="420" y="94" width="140" height="48" rx="10"/>
+                <text x="490" y="123">ALB · TLS 1.3</text>
+              </g>
+              <g class="node" tabindex="0" role="button" data-node="app" aria-label="Application tier on ECS">
+                <rect x="420" y="210" width="140" height="48" rx="10"/>
+                <text x="490" y="239">App · ECS</text>
+              </g>
+              <g class="node" tabindex="0" role="button" data-node="data" aria-label="Database tier: RDS encrypted with KMS">
+                <rect x="420" y="332" width="140" height="48" rx="10"/>
+                <text x="490" y="361">RDS · KMS</text>
+              </g>
+              <g class="node rail" tabindex="0" role="button" data-node="iam" aria-label="IAM">
+                <rect x="668" y="58" width="116" height="48" rx="10"/>
+                <text x="726" y="87">IAM</text>
+              </g>
+              <g class="node rail" tabindex="0" role="button" data-node="trail" aria-label="CloudTrail">
+                <rect x="668" y="148" width="116" height="48" rx="10"/>
+                <text x="726" y="177">CloudTrail</text>
+              </g>
+              <g class="node rail" tabindex="0" role="button" data-node="guard" aria-label="GuardDuty">
+                <rect x="668" y="238" width="116" height="48" rx="10"/>
+                <text x="726" y="267">GuardDuty</text>
+              </g>
+              <g class="node rail" tabindex="0" role="button" data-node="hub" aria-label="Security Hub">
+                <rect x="668" y="328" width="116" height="48" rx="10"/>
+                <text x="726" y="357">Security Hub</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="arch-info" id="archInfo" aria-live="polite">
+            <p class="ai-layer mono" id="aiLayer">layer · edge</p>
+            <h3 id="aiTitle">CloudFront + WAF + Shield</h3>
+            <dl>
+              <dt class="mono">control</dt><dd id="aiControl">Managed WAF rule groups, rate limiting and geo rules in front of everything.</dd>
+              <dt class="mono">stops</dt><dd id="aiStops">SQLi, XSS, bad bots, credential stuffing and volumetric DDoS.</dd>
+            </dl>
+            <pre class="ai-tf mono" id="aiTf">resource "aws_wafv2_web_acl" "edge" {
+  scope = "CLOUDFRONT"
+  default_action { allow {} }
+}</pre>
+          </aside>
+        </div>
+      </div>
     </section>
 
-    <section id="summary">
-        <h2>Professional Summary</h2>
-        <p>Cybersecurity student with strong interest in blue teaming, system defense, and incident analysis, while actively exploring offensive techniques to better understand attacker behavior. Skilled in networking, virtualization, and packet analysis using tools like Wireshark. Experienced in community-driven learning through Hackviser and hands-on labs. Motivated to strengthen security posture, identify vulnerabilities, and continuously improve through practical challenges and real-world scenarios.</p>
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-id mono">03 / deployment history</span>
+          <h2>Experience</h2>
+        </header>
+
+        <ol class="timeline">
+          <!-- Start month assumed from "about 6 months" as of Dec 2026. VERIFY exact month against LinkedIn. -->
+          <li class="tl reveal">
+            <div class="tl-meta mono">
+              <span class="state running">● running</span>
+              <time datetime="2026-06">Jun 2026 – Present</time>
+            </div>
+            <div class="tl-card">
+              <h3>Cybersecurity Researcher</h3>
+              <p class="tl-org">SecureIQLab</p>
+              <ul>
+                <li>Independent security validation of products across cloud, application, AI and infrastructure categories.</li>
+                <li>Design and run test plans for next-gen firewalls, WAAP and GenAI security solutions.</li>
+                <li>Research current threats and offensive techniques to widen test coverage.</li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- Dates for EthicalHCK were not in your committed site. VERIFY role title and dates. -->
+          <li class="tl reveal">
+            <div class="tl-meta mono">
+              <span class="state running">● running</span>
+              <time>Community</time>
+            </div>
+            <div class="tl-card">
+              <h3>Steering Leader</h3>
+              <p class="tl-org">EthicalHCK</p>
+              <ul>
+                <li>Help lead a student-run ethical hacking community in Nepal.</li>
+                <li>Organize CTFs and workshops, and mentor members on pentesting and CTF strategy.</li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- Your committed site said "Sept 16 – Present"; the later draft said "Mar 2025 – Sep 2025". VERIFY. -->
+          <li class="tl reveal">
+            <div class="tl-meta mono">
+              <span class="state done">✓ completed</span>
+              <time datetime="2025-09">Sep 2025</time>
+            </div>
+            <div class="tl-card">
+              <h3>Campus Ambassador</h3>
+              <p class="tl-org">Hackviser</p>
+              <ul>
+                <li>Spread hands-on cybersecurity education across campus with workshops and study groups.</li>
+                <li>Tested and verified lab content on the Hackviser platform.</li>
+                <li>Wrote technical writeups and scenario walkthroughs for the community.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <section id="skills">
-        <h2>Skills</h2>
-        <ul>
-            <li>Networking</li>
-            <li>Operating Systems and Virtualization</li>
-            <li>Basic Forensics</li>
-            <li>Wireshark</li>
-        </ul>
+    <!-- ============ STACK ============ -->
+    <section id="stack" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-id mono">04 / terraform apply</span>
+          <h2>Stack, provisioned.</h2>
+        </header>
+        <div class="tf reveal" id="tf">
+          <div class="policy-bar mono">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>~/subrat $ terraform apply -auto-approve</span>
+            <button class="tf-replay mono" type="button" id="tfReplay">↻ replay</button>
+          </div>
+          <pre class="tf-body mono" id="tfBody" aria-label="Terraform apply output listing skills"><span class="c">Terraform will perform the following actions:</span>
+
+<span class="g">+</span> resource "skill_cloud" "aws"          { services = ["IAM","EC2","S3","VPC"] }
+<span class="g">+</span> resource "skill_iac" "terraform"      { state = "remote", reviewed = true }
+<span class="g">+</span> resource "skill_offense" "pentest"    { tools = ["burp","nmap","metasploit"] }
+<span class="g">+</span> resource "skill_defense" "blue_team"  { tools = ["wireshark","siem","ids"] }
+<span class="g">+</span> resource "skill_ai" "llm_security"    { cert = "CLLMSE" }
+
+<span class="ok">Apply complete! Resources: 5 added, 0 changed, 0 destroyed.</span></pre>
+        </div>
+        <div class="stack-grid">
+          <article class="stack reveal featured">
+            <h3 class="mono">cloud &amp; iac</h3>
+            <ul class="chips">
+              <li>AWS</li><li>IAM</li><li>Terraform</li><li>Docker</li><li>Linux</li><li>Git</li>
+            </ul>
+          </article>
+          <article class="stack reveal">
+            <h3 class="mono">offensive</h3>
+            <ul class="chips">
+              <li>Burp Suite</li><li>Nmap</li><li>Metasploit</li><li>CTF</li><li>LLM red teaming</li>
+            </ul>
+          </article>
+          <article class="stack reveal">
+            <h3 class="mono">defensive</h3>
+            <ul class="chips">
+              <li>Wireshark</li><li>SIEM</li><li>IDS/IPS</li><li>Basic forensics</li><li>Networking</li>
+            </ul>
+          </article>
+          <article class="stack reveal">
+            <h3 class="mono">scripting &amp; labs</h3>
+            <ul class="chips">
+              <li>Python</li><li>Bash</li><li>VMware</li><li>VirtualBox</li><li>Windows</li>
+            </ul>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="experience">
-        <h2>Experience</h2>
-        <h3>Campus Ambassador – Hackviser | Nepal</h3>
-        <p><em>Sept 16 – Present</em></p>
-        <ul>
-            <li>Collaborated with Hackviser to spread cybersecurity education and awareness.</li>
-            <li>Tested and verified educational materials and labs in the platform.</li>
-            <li>Contributed to the cybersecurity community through writeups.</li>
-        </ul>
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section id="certs" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-id mono">05 / attestations</span>
+          <h2>Certifications</h2>
+        </header>
+        <!-- All issue dates below came from earlier site versions. VERIFY each against LinkedIn. -->
+        <div class="cert-grid">
+          <article class="cert reveal">
+            <p class="cert-issuer mono">Red Team Leaders</p>
+            <h3>Certified LLM Security Expert</h3>
+            <p class="cert-abbr mono">CLLMSE · Sep 2026</p>
+          </article>
+          <article class="cert reveal">
+            <p class="cert-issuer mono">Hackviser</p>
+            <h3>Certified Associate Penetration Tester</h3>
+            <p class="cert-abbr mono">CAPT · Nov 2025</p>
+            <a class="cert-link mono" href="https://hackviser.com/verify?id=HV-CAPT-HTAA73HF" target="_blank" rel="noopener noreferrer">verify ↗</a>
+          </article>
+          <article class="cert reveal">
+            <p class="cert-issuer mono">Red Team Leaders</p>
+            <h3>Certified Cybersecurity Educator Professional</h3>
+            <p class="cert-abbr mono">CCEP · Nov 2025</p>
+            <a class="cert-link mono" href="https://courses.xa.com/completion/a53197f5cf39663e" target="_blank" rel="noopener noreferrer">verify ↗</a>
+          </article>
+          <article class="cert reveal">
+            <p class="cert-issuer mono">OPSWAT</p>
+            <h3>Introduction to Critical Infrastructure Protection</h3>
+            <p class="cert-abbr mono">ICIP</p>
+          </article>
+          <article class="cert reveal">
+            <p class="cert-issuer mono">Cisco NetAcad</p>
+            <h3>Networking Basics</h3>
+            <p class="cert-abbr mono">Completed</p>
+          </article>
+        </div>
+
+        <div class="edu reveal">
+          <span class="sec-id mono">education</span>
+          <div class="edu-row">
+            <div>
+              <h3>BSc (Hons) Cyber Security</h3>
+              <p>Herald College Kathmandu · University of Wolverhampton</p>
+            </div>
+            <time class="mono">2024 – 2027 (expected)</time>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="education">
-        <h2>Education & Certifications</h2>
-        <ul>
-            <li>Certification – CAPT – Hackviser</li>
-            <li>Certification – ICIP – OPSWAT</li>
-            <li>Certification – Networking Basics – CISCO Netacad</li>
-            <li>BSc Hons Cyber Security – Herald College Kathmandu (Expected 2027)</li>
-        </ul>
-
-        <h3>Academic Background</h3>
-        <table>
-            <tr>
-                <th>Degree</th>
-                <th>Institution</th>
-                <th>Year</th>
-            </tr>
-            <tr>
-                <td>BSc Hons Cyber Security</td>
-                <td>Herald College Kathmandu</td>
-                <td>2024–2027</td>
-            </tr>
-            <tr>
-                <td>+2</td>
-                <td>DAV College</td>
-                <td>2022–2024</td>
-            </tr>
-            <tr>
-                <td>SEE</td>
-                <td>GEMS School</td>
-                <td>Until 2022</td>
-            </tr>
-        </table>
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section">
+      <div class="wrap">
+        <div class="contact reveal">
+          <span class="sec-id mono">06 / open a session</span>
+          <h2>Let's talk cloud security.</h2>
+          <p>Open to research collaborations, internships and cloud security roles. The fastest way to reach me is email, or <button class="link-btn" type="button" data-open-terminal>open the terminal</button> and type <code>help</code>.</p>
+          <div class="term mono" aria-label="Contact details">
+            <p><span class="pr">$</span> ssh hello@subrat</p>
+            <p class="out">email&nbsp;&nbsp;&nbsp;&nbsp;→ <a href="mailto:subratregmi@proton.me">subratregmi@proton.me</a></p>
+            <p class="out">linkedin&nbsp;→ <a href="https://www.linkedin.com/in/subrat-regmi/" target="_blank" rel="noopener noreferrer">in/subrat-regmi</a></p>
+            <p class="out">github&nbsp;&nbsp;&nbsp;→ <a href="https://github.com/SubratNP" target="_blank" rel="noopener noreferrer">SubratNP</a></p>
+            <p class="out">location → Kathmandu Valley, Nepal</p>
+            <p><span class="pr">$</span> <span class="cursor" aria-hidden="true"></span></p>
+          </div>
+          <a class="btn btn-primary" href="mailto:subratregmi@proton.me">Email me <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <section id="portfolio-project">
-        <h2>Portfolio Project</h2>
-        <img src="images/project1.png" alt="Project Screenshot" class="project-img">
-        <p>This is my first project – a personal portfolio website built using HTML, CSS, and Git.</p>
-    </section>
+  <footer class="footer">
+    <div class="wrap footer-inner mono">
+      <span>© <span id="year">2026</span> Subrat Regmi</span>
+      <span class="hdrs" id="hdrs"><span class="dim">security headers:</span> <span data-h="content-security-policy">CSP</span> <span data-h="strict-transport-security">HSTS</span> <span data-h="x-frame-options">XFO</span> <span data-h="x-content-type-options">nosniff</span></span>
+    </div>
+  </footer>
 
-    <section id="contact">
-        <h2>Contact Me</h2>
-        <form>
-            <label>Your Name</label>
-            <input type="text" required>
+  <!-- ============ INTERACTIVE TERMINAL ============ -->
+  <button class="term-fab mono" type="button" data-open-terminal aria-label="Open interactive terminal"><span aria-hidden="true">&gt;_</span></button>
+  <div class="shell" id="shell" role="dialog" aria-modal="true" aria-label="Interactive terminal" hidden>
+    <div class="shell-win">
+      <div class="policy-bar mono">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>guest@subrat.cloud: ~</span>
+        <button class="shell-x mono" type="button" id="shellClose" aria-label="Close terminal">esc</button>
+      </div>
+      <div class="shell-out mono" id="shellOut"></div>
+      <form class="shell-in mono" id="shellForm" autocomplete="off">
+        <label for="shellInput"><span class="g">guest</span>@<span class="c">subrat</span>:~$</label>
+        <input id="shellInput" type="text" spellcheck="false" autocapitalize="off" aria-label="Command">
+      </form>
+    </div>
+  </div>
 
-            <label>Your Email</label>
-            <input type="email" required>
-
-            <label>Message</label>
-            <textarea rows="4" required></textarea>
-
-            <button type="submit">Send</button>
-        </form>
-    </section>
-
-    <footer>
-        © 2025 Subrat Regmi
-    </footer>
-    <script src="script.js"></script>
-
+  <script src="script.js" defer></script>
 </body>
 </html>
